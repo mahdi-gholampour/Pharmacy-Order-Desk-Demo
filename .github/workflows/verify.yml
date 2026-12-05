@@ -1,0 +1,33 @@
+name: Verify SQLite order desk
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 7
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.12'
+      - name: Confirm runtime dependencies
+        run: php -r 'exit(extension_loaded("pdo_sqlite") && extension_loaded("ctype") ? 0 : 1);'
+      - name: Verify SQLite transaction invariants
+        run: php tests/test_shared_orders.php
+      - name: Verify simultaneous requests from separate sessions
+        run: python3 tools/verify_concurrent_checkout.py
+      - name: Install Chromium test dependencies
+        run: |
+          python3 -m pip install playwright==1.65.3 greenlet==3.5.6
+          python3 -m playwright install --with-deps chromium
+      - name: Verify the browser workflow
+        run: |
+          mkdir -p outputs
+          python3 tools/browser_shared.py outputs/browser > outputs/browser.log
+          grep '^SHARED_BROWSER_RESULT' outputs/browser.log
