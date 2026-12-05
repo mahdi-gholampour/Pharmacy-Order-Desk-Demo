@@ -17,7 +17,8 @@ jobs:
         with:
           python-version: '3.12'
       - name: Confirm runtime dependencies
-        run: php -r 'exit(extension_loaded("pdo_sqlite") && extension_loaded("ctype") ? 0 : 1);'
+        run: |
+          php -r 'exit(extension_loaded("pdo_sqlite") && extension_loaded("ctype") ? 0 : 1);'
       - name: Verify SQLite transaction invariants
         run: php tests/test_shared_orders.php
       - name: Verify simultaneous requests from separate sessions
