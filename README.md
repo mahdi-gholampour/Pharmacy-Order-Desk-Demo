@@ -29,3 +29,8 @@ The browser check demonstrates two prefilled baskets with sequential checkouts. 
 [Case study and browser evidence](https://github.com/mahdi-gholampour/mahdi-gholampour/blob/main/portfolio/pharmacy-ecommerce.md)
 
 The original system used MySQL and included historical application modules outside this edition. This standalone edition has no account administration, patient data or payment processing. It starts with a clean history. No open-source license is granted for the project source.
+
+
+## Additional recovered source
+
+The separate session-backed PHP storefront is in [demo/](demo/). Start it on another port with `php -S 127.0.0.1:8081 -t demo`. Its business rules and authentication/CSRF helpers have separate executable tests: `php tests/test_storefront.php`, `php src/test_security.php`, and `python3 tests/test_http.py`. The [schema-only MySQL reference](database/legacy_schema.sql) records the historical table structure and contains no row data. See the [source publication record](SOURCE-PUBLICATION.md) for what is retained and which original components remain private.

@@ -1,0 +1,57 @@
+-- Schema-only adaptation of db_pharma.sql from the original Project.zip.
+-- No INSERT statements, live user data, passwords or database credentials.
+-- Legacy schema for architectural review, not production use.
+CREATE TABLE users (
+  id INT NOT NULL AUTO_INCREMENT PRIMARY KEY,
+  name VARCHAR(255) NOT NULL DEFAULT '',
+  email VARCHAR(255) NOT NULL DEFAULT '',
+  password VARCHAR(255) NOT NULL DEFAULT '',
+  type VARCHAR(11) NOT NULL DEFAULT ''
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+CREATE TABLE products (
+  id INT NOT NULL AUTO_INCREMENT PRIMARY KEY,
+  name VARCHAR(255) NOT NULL DEFAULT '',
+  price VARCHAR(255) NOT NULL DEFAULT '0',
+  sale_price VARCHAR(255) NOT NULL DEFAULT '0',
+  image TEXT NOT NULL,
+  cat_id INT NOT NULL DEFAULT 0,
+  dash_id INT NOT NULL DEFAULT 0,
+  material TEXT NOT NULL,
+  description TEXT NOT NULL,
+  packaging TEXT NOT NULL,
+  hpis TEXT NOT NULL,
+  hprovider TEXT NOT NULL,
+  latex TEXT NOT NULL,
+  medication_r TEXT NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+CREATE TABLE cart (
+  id INT NOT NULL AUTO_INCREMENT PRIMARY KEY,
+  product_id INT NOT NULL DEFAULT 0,
+  user_id INT NOT NULL DEFAULT 0,
+  qnty INT NOT NULL DEFAULT 0,
+  status INT NOT NULL DEFAULT 0
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+CREATE TABLE orders (
+  id INT NOT NULL AUTO_INCREMENT PRIMARY KEY,
+  user_id INT NOT NULL DEFAULT 0,
+  country VARCHAR(255) NOT NULL DEFAULT '',
+  firstname VARCHAR(255) NOT NULL DEFAULT '',
+  lastname VARCHAR(255) NOT NULL DEFAULT '',
+  company VARCHAR(255) NOT NULL DEFAULT '',
+  address1 TEXT NOT NULL,
+  address2 TEXT NOT NULL,
+  state VARCHAR(255) NOT NULL DEFAULT '',
+  zip VARCHAR(255) NOT NULL DEFAULT '',
+  email VARCHAR(255) NOT NULL DEFAULT '',
+  phone VARCHAR(255) NOT NULL DEFAULT '',
+  note TEXT NOT NULL,
+  coupon VARCHAR(255) NOT NULL DEFAULT '',
+  total INT NOT NULL DEFAULT 0,
+  status INT NOT NULL DEFAULT 0,
+  cart_ids VARCHAR(255) NOT NULL DEFAULT '',
+  date DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  done INT NOT NULL DEFAULT 0
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;

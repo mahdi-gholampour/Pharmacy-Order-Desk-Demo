@@ -23,6 +23,11 @@ jobs:
         run: php tests/test_shared_orders.php
       - name: Verify simultaneous requests from separate sessions
         run: python3 tools/verify_concurrent_checkout.py
+      - name: Verify the recovered session storefront and security helpers
+        run: |
+          php src/test_security.php
+          php tests/test_storefront.php
+          python3 tests/test_http.py
       - name: Install Chromium test dependencies
         run: |
           python3 -m pip install playwright==1.65.3 greenlet==3.5.6
